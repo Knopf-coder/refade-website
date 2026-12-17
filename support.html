@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hilfe &amp; Support — re:fade</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg:   #EDEAE4;
+            --card: #F2EFE9;
+            --txt:  #1A1B24;
+            --mut:  #6E6A63;
+            --fnt:  #A49E95;
+            --acc:  #6B639E;
+            --brd:  #D8D3CB;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg:   #18181D;
+                --card: #202026;
+                --txt:  #E2E3EE;
+                --mut:  #888693;
+                --fnt:  #4E4D5A;
+                --acc:  #9B93D4;
+                --brd:  #2E2E38;
+            }
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--txt);
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 56px;
+            border-bottom: 1px solid var(--brd);
+        }
+
+        .nav-logo {
+            font-family: 'Palatino Linotype', Georgia, serif;
+            font-size: 15px;
+            font-style: italic;
+            letter-spacing: 4px;
+            color: var(--acc);
+            text-decoration: none;
+        }
+
+        .nav-back {
+            font-size: 13px;
+            color: var(--mut);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-back:hover { color: var(--txt); }
+
+        main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 80px 24px 120px;
+        }
+
+        h1 {
+            font-family: 'Palatino Linotype', Georgia, serif;
+            font-size: 36px;
+            font-weight: normal;
+            color: var(--txt);
+            margin-bottom: 48px;
+        }
+
+        h2 {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--acc);
+            margin-top: 40px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 15px;
+            color: var(--mut);
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: var(--acc);
+            text-decoration: none;
+        }
+
+        a:hover { text-decoration: underline; }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: var(--brd);
+            margin: 48px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid var(--brd);
+            font-size: 12px;
+            color: var(--fnt);
+        }
+
+        @media (max-width: 600px) {
+            nav { padding: 22px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">re:fade</a>
+        <a href="index.html" class="nav-back">← Zurück</a>
+    </nav>
+
+    <main>
+        <h1>Hilfe &amp; Support</h1>
+        <p>Du hast eine Frage zu re:fade, etwas funktioniert nicht oder du möchtest uns etwas sagen? Schreib uns: <a href="mailto:hg120dx@googlemail.com">hg120dx@googlemail.com</a>. Wir antworten in der Regel innerhalb weniger Tage.</p>
+
+        <h2>Häufige Fragen</h2>
+
+        <h3>Wo sind meine Gedanken gespeichert?</h3>
+        <p>Nur auf deinem Gerät. re:fade hat keinen Server, keine Cloud und kein Konto. Deshalb können wir verlorene Gedanken auch nicht wiederherstellen.</p>
+
+        <h3>Wie schnell verblassen Gedanken?</h3>
+        <p>Standardmäßig nach einer Woche „verblasst“, nach einem Monat „fast weg“, nach drei Monaten „kaum noch da“. In den Einstellungen kannst du „langsam“ oder „schnell“ wählen. Was du festhältst, verblasst nie.</p>
+
+        <h3>Verschwindet ein Gedanke, ohne dass ich es merke?</h3>
+        <p>Nein. Bevor ein Gedanke geht, begegnest du ihm noch einmal und entscheidest: festhalten oder loslassen.</p>
+
+        <h3>Ich habe re:fade Pro gekauft, aber es ist nicht aktiv.</h3>
+        <p>Öffne Einstellungen → re:fade Pro → „Kauf wiederherstellen“. Achte darauf, mit derselben Apple-ID angemeldet zu sein, mit der du gekauft hast.</p>
+
+        <h3>Wie lösche ich alle meine Daten?</h3>
+        <p>In re:fade unter Einstellungen → Meine Daten. Wenn du die App löschst, werden alle Daten ebenfalls entfernt.</p>
+
+        <h3>Was macht die Gesundheits-Integration?</h3>
+        <p>Wenn du sie erlaubst, liest re:fade Schlaf, Ruhepuls und Schritte, um das Verblassen sanft anzupassen. Die Daten werden nur auf deinem Gerät verwendet. Du kannst den Zugriff jederzeit in den iOS-Einstellungen unter Gesundheit widerrufen.</p>
+
+        <h2>English</h2>
+        <p>Questions or problems? Write to <a href="mailto:hg120dx@googlemail.com">hg120dx@googlemail.com</a>. All your thoughts stay on your device only – re:fade has no server, no cloud and no account. To restore a purchase, open Settings → re:fade Pro → “Restore purchase”.</p>
+    </main>
+
+    <footer>
+        re:fade · Ein Tagebuch, das vergisst. © 2026
+    </footer>
+
+</body>
+</html>
