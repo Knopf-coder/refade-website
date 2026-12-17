@@ -529,6 +529,65 @@
             text-transform: uppercase;
         }
 
+
+        /* ── GALERIE ── */
+        .gallery { padding: 40px 0 100px; }
+        .gallery-header { text-align: center; padding: 0 24px; margin-bottom: 48px; }
+        .gallery-header .section-label { display: block; }
+        .gallery-row {
+            display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+            padding: 8px max(24px, calc((100vw - 1100px) / 2)) 24px;
+            scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        }
+        .gallery-row::-webkit-scrollbar { display: none; }
+        .shot { flex: 0 0 auto; width: min(240px, 62vw); scroll-snap-align: center; margin: 0; }
+        .shot img {
+            width: 100%; height: auto; display: block; border-radius: 28px;
+            border: 1px solid var(--brd); background: #0c0a09;
+            box-shadow: 0 18px 50px rgba(0,0,0,0.18);
+        }
+        .shot figcaption {
+            margin-top: 16px; text-align: center; font-style: italic; font-size: 15px; color: var(--mut);
+        }
+        .gallery-hint {
+            text-align: center; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--fnt);
+        }
+        @media (min-width: 1300px) { .gallery-row { justify-content: center; } .gallery-hint { display: none; } }
+
+        /* ── PREIS ── */
+        .pricing { padding: 120px 24px; max-width: 900px; margin: 0 auto; }
+        .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .price-card { background: var(--card); border: 1px solid var(--brd); border-radius: 20px; padding: 40px 36px; }
+        .price-card.pro { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc) inset, 0 20px 60px var(--glow); }
+        .price-name {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--acc); margin-bottom: 14px;
+        }
+        .price-amount { font-size: 34px; color: var(--txt); margin-bottom: 26px; }
+        .price-amount span { font-size: 16px; font-style: italic; color: var(--mut); }
+        .price-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .price-list li {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; color: var(--mut);
+            line-height: 1.5; padding-left: 22px; position: relative;
+        }
+        .price-list li::before {
+            content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px;
+            border-radius: 50%; background: var(--acc); opacity: 0.7;
+        }
+        .price-note { text-align: center; margin-top: 36px; font-style: italic; font-size: 16px; color: var(--mut); }
+        @media (max-width: 600px) { .price-grid { grid-template-columns: 1fr; } .price-card { padding: 32px 28px; } }
+
+        /* ── DOWNLOAD (vor dem Start) ── */
+        .app-badge.is-soon { cursor: default; }
+        .app-badge.is-soon:hover { opacity: 1; transform: none; }
+        .beta-link {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px;
+            color: var(--acc); text-decoration: none; border-bottom: 1px solid transparent;
+        }
+        .beta-link:hover { border-bottom-color: var(--acc); }
+        .download .coming-soon { font-size: 11px; font-style: normal; margin-bottom: 0; }
+
         /* ── FOOTER ── */
         footer {
             border-top: 1px solid var(--brd);
@@ -759,6 +818,7 @@
     <div class="mobile-menu" id="mobileMenu">
         <div class="mobile-menu-nav">
             <a href="#features" class="mobile-menu-link" onclick="closeMobileMenu()">Features</a>
+            <a href="#preis" class="mobile-menu-link" onclick="closeMobileMenu()">Preis</a>
             <a href="#download" class="mobile-menu-link" onclick="closeMobileMenu()">Download</a>
         </div>
         <div class="mobile-menu-divider"></div>
@@ -773,6 +833,7 @@
             <a href="#" class="nav-logo">re:fade</a>
             <div class="nav-links">
                 <a href="#features" class="nav-link">Features</a>
+                <a href="#preis" class="nav-link">Preis</a>
                 <a href="#download" class="nav-link">Download</a>
             </div>
             <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menü">
@@ -783,13 +844,13 @@
 
     <!-- HERO -->
     <section class="hero">
-        <p class="hero-eyebrow">Für iPhone &amp; iPad · iOS 17+</p>
+        <p class="hero-eyebrow">Für iPhone &amp; iPad · iOS 26</p>
         <h1 class="hero-title">re:fade</h1>
         <div class="hero-line"></div>
         <p class="hero-sub">Ein Tagebuch, das vergisst. Du schreibst, Gedanken verblassen, irgendwann sind sie weg. Das ist so gedacht.</p>
-        <a href="https://testflight.apple.com/join/UMa44Wnr" class="hero-cta" target="_blank" rel="noopener">
+        <a href="#download" class="hero-cta">
             <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            Beta testen
+            Bald im App Store
         </a>
         <div class="hero-scroll">
             <div class="hero-scroll-inner">
@@ -829,6 +890,22 @@
     <div class="vdivider reveal"></div>
 
     <!-- MANIFESTO -->
+    <!-- GALERIE -->
+    <section class="gallery reveal" aria-label="So sieht re:fade aus">
+        <div class="gallery-header">
+            <span class="section-label">Einblicke</span>
+            <h2 class="features-headline" style="margin-top:20px">Still. Warm. <em>Nur für dich.</em></h2>
+        </div>
+        <div class="gallery-row">
+            <figure class="shot"><img src="img/schreiben.jpg" alt="Schreiben: die leise Frage des Tages, Stimmung und Thema" loading="lazy" width="600" height="1304"><figcaption>Eine leise Frage am Tag</figcaption></figure>
+            <figure class="shot"><img src="img/gedanken.jpg" alt="Gedanken: frische und verblassende Einträge" loading="lazy" width="600" height="1304"><figcaption>Gedanken, die verblassen</figcaption></figure>
+            <figure class="shot"><img src="img/archiv.jpg" alt="Archiv: festgehaltene Gedanken und Überreste" loading="lazy" width="600" height="1304"><figcaption>Was du festhältst, bleibt</figcaption></figure>
+            <figure class="shot"><img src="img/briefe.jpg" alt="Briefe, die nie abgeschickt werden, und eine Zeitkapsel" loading="lazy" width="600" height="1304"><figcaption>Briefe, die nie ankommen müssen</figcaption></figure>
+            <figure class="shot"><img src="img/pro.jpg" alt="re:fade Pro: einmal 4,99 €, kein Abo" loading="lazy" width="600" height="1304"><figcaption>Einmal zahlen. Für immer.</figcaption></figure>
+        </div>
+        <p class="gallery-hint">Zum Blättern wischen</p>
+    </section>
+
     <section class="manifesto reveal">
         <div class="manifesto-inner">
             <p class="manifesto-text">Die meisten Tagebücher sammeln.<br>re:fade <em>lässt los.</em></p>
@@ -926,7 +1003,7 @@
                 <div class="fcell">
                     <span class="ficon"><svg viewBox="0 0 20 20"><path d="M3 9 Q6.5 6 10 9 Q13.5 12 17 9" stroke-opacity="1"/><path d="M3 13 Q6.5 10 10 13 Q13.5 16 17 13" stroke-opacity="0.45"/></svg></span>
                     <h3 class="ftitle">Atmosphäre</h3>
-                    <p class="fbody">Der Hintergrund nimmt die Farbe deiner Stimmungen an — ruhig, bewegt, schwer, leicht. Du merkst es eher, als dass du es siehst.</p>
+                    <p class="fbody">Ein warmes Licht folgt dem Tag — morgens golden, abends Bernstein, nachts fast dunkel. Dazu nimmt der Hintergrund die Farbe deiner Stimmungen an. Du merkst es eher, als dass du es siehst.</p>
                 </div>
             </div>
 
@@ -1005,17 +1082,54 @@
 
     <div class="vdivider reveal"></div>
 
+    <!-- PREIS -->
+    <section class="pricing reveal" id="preis">
+        <div class="modes-header">
+            <span class="section-label">Preis</span>
+            <h2 class="modes-headline" style="margin-top:20px">Kostenlos anfangen.<br><em>Einmal zahlen, wenn du bleibst.</em></h2>
+        </div>
+        <div class="price-grid">
+            <div class="price-card">
+                <p class="price-name">re:fade</p>
+                <p class="price-amount">Kostenlos</p>
+                <ul class="price-list">
+                    <li>Bis zu 20 Gedanken gleichzeitig</li>
+                    <li>Verblassen, Abschied &amp; Festhalten</li>
+                    <li>Tägliche Frage, Stimmung &amp; Thema</li>
+                    <li>Archiv mit deinen festgehaltenen Gedanken</li>
+                    <li>Export &amp; Import</li>
+                </ul>
+            </div>
+            <div class="price-card pro">
+                <p class="price-name">re:fade Pro</p>
+                <p class="price-amount">4,99 € <span>einmalig</span></p>
+                <ul class="price-list">
+                    <li>Unbegrenzte Gedanken</li>
+                    <li>Briefe &amp; Zeitkapsel</li>
+                    <li>Freies Schreiben &amp; Stille</li>
+                    <li>Echoraum, Spiegel &amp; Relikte</li>
+                    <li>Schutz mit Face ID / Touch ID</li>
+                    <li>Gesundheits-Integration &amp; Widget</li>
+                </ul>
+            </div>
+        </div>
+        <p class="price-note">Kein Abo. Keine Werbung. Kein Tracking. Ein Kauf gilt für immer – auch auf deinem iPad.</p>
+    </section>
+
+    <div class="vdivider reveal"></div>
+
     <!-- PRIVACY -->
     <section class="privacy reveal">
         <div class="privacy-inner">
             <div class="privacy-text">
                 <h3>Alles bleibt auf deinem Gerät. <em>Immer.</em></h3>
-                <p>re:fade sammelt keine Daten, kennt keinen Server und braucht keinen Account. Was du schreibst, gehört nur dir.</p>
+                <p>re:fade sammelt keine Daten, kennt keinen Server und braucht keinen Account. Was du schreibst, gehört nur dir. Wenn re:fade mit Apple Intelligence ein Echo in deinen alten Gedanken findet, passiert auch das nur auf deinem iPhone.</p>
             </div>
             <div class="privacy-pills">
                 <div class="privacy-pill"><div class="privacy-pill-dot"></div>Keine Server, keine Cloud</div>
                 <div class="privacy-pill"><div class="privacy-pill-dot"></div>Kein Account erforderlich</div>
-                <div class="privacy-pill"><div class="privacy-pill-dot"></div>Face ID &amp; lokale Verschlüsselung</div>
+                <div class="privacy-pill"><div class="privacy-pill-dot"></div>Face ID / Touch ID &amp; lokale Verschlüsselung</div>
+                <div class="privacy-pill"><div class="privacy-pill-dot"></div>Apple Intelligence – nur auf deinem Gerät</div>
                 <div class="privacy-pill"><div class="privacy-pill-dot"></div>Export &amp; Import deiner Daten</div>
             </div>
         </div>
@@ -1023,18 +1137,19 @@
 
     <!-- DOWNLOAD -->
     <section class="download reveal" id="download">
-        <span class="download-eyebrow">Kostenlose Beta</span>
+        <span class="download-eyebrow">Bald im App Store</span>
         <h2>Bereit loszulassen?</h2>
-        <p>Für iPhone und iPad.</p>
+        <p>Für iPhone und iPad mit iOS 26.</p>
         <div class="badge-wrap">
-            <a href="https://testflight.apple.com/join/UMa44Wnr" class="app-badge" target="_blank" rel="noopener">
+            <div class="app-badge is-soon" aria-label="Demnächst im App Store">
                 <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
                 <div class="app-badge-text">
-                    <div class="app-badge-sub">Jetzt testen via</div>
-                    <div class="app-badge-main">TestFlight</div>
+                    <div class="app-badge-sub">Demnächst im</div>
+                    <div class="app-badge-main">App Store</div>
                 </div>
-            </a>
-            <p class="coming-soon">Kostenlose Beta</p>
+            </div>
+            <p class="coming-soon">re:fade ist gerade bei Apple in Prüfung</p>
+            <a href="https://testflight.apple.com/join/UMa44Wnr" class="beta-link" target="_blank" rel="noopener">Schon jetzt ausprobieren – über die TestFlight-Beta</a>
         </div>
     </section>
 
