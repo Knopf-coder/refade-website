@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>re:fade — A Journal That Forgets</title>
+    <meta name="description" content="re:fade — A quiet journal for iPhone and iPad. You write, thoughts fade, and one day they’re gone. That’s the point.">
+    <meta name="theme-color" content="#6B639E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-itunes-app" content="app-id=6761418286">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="canonical" href="https://refade-app.de/en/">
+    <link rel="alternate" hreflang="de" href="https://refade-app.de/">
+    <link rel="alternate" hreflang="en" href="https://refade-app.de/en/">
+    <link rel="alternate" hreflang="x-default" href="https://refade-app.de/en/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://refade-app.de/en/">
+    <meta property="og:title" content="re:fade — A Journal That Forgets">
+    <meta property="og:description" content="You write, thoughts fade, and one day they’re gone. A quiet iOS journal — no account, no server, no archive.">
+    <meta property="og:image" content="https://refade-app.de/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="re:fade — A Journal That Forgets">
+    <meta name="twitter:description" content="You write, thoughts fade, and one day they’re gone. For iPhone and iPad.">
+    <meta name="twitter:image" content="https://refade-app.de/og.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg:    #EDEAE4;
+            --card:  #F2EFE9;
+            --txt:   #1A1B24;
+            --mut:   #6E6A63;
+            --fnt:   #A49E95;
+            --acc:   #6B639E;
+            --acc2:  #9B93D4;
+            --brd:   #D8D3CB;
+            --glow:  rgba(107,99,158,0.09);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg:    #18181D;
+                --card:  #202026;
+                --txt:   #E2E3EE;
+                --mut:   #888693;
+                --fnt:   #4E4D5A;
+                --acc:   #9B93D4;
+                --acc2:  #C4BFEC;
+                --brd:   #2E2E38;
+                --glow:  rgba(155,147,212,0.08);
+            }
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--bg);
+            color: var(--txt);
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── GLOBAL CENTERING ── */
+        .page-center {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            border-bottom: 1px solid transparent;
+            transition: background 0.4s, border-color 0.4s;
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 28px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav.scrolled {
+            background: rgba(237,234,228,0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-color: var(--brd);
+        }
+        @media (prefers-color-scheme: dark) {
+            nav.scrolled { background: rgba(24,24,29,0.88); }
+        }
+        .nav-logo {
+            font-size: 15px;
+            letter-spacing: 4px;
+            color: var(--acc);
+            text-decoration: none;
+            font-style: italic;
+        }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-link {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--mut);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        .nav-link:hover { color: var(--txt); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 140px 24px 100px;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 30%; left: 50%;
+            transform: translateX(-50%);
+            width: 700px; height: 700px;
+            background: radial-gradient(ellipse, var(--glow) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .hero-eyebrow {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: var(--acc);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.3s;
+        }
+        .hero-title {
+            font-size: clamp(88px, 18vw, 172px);
+            font-weight: normal;
+            font-style: italic;
+            color: var(--txt);
+            line-height: 0.9;
+            margin-bottom: 40px;
+            letter-spacing: -3px;
+            opacity: 0;
+            animation: fadeUp 1.2s ease forwards 0.5s;
+        }
+        .hero-line {
+            width: 1px; height: 52px;
+            background: linear-gradient(to bottom, var(--brd), transparent);
+            margin: 0 auto 40px;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.7s;
+        }
+        .hero-sub {
+            font-style: italic;
+            font-size: clamp(17px, 2.5vw, 22px);
+            color: var(--mut);
+            max-width: 480px;
+            line-height: 1.85;
+            margin-bottom: 64px;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.9s;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            color: white;
+            background: var(--acc);
+            border-radius: 100px;
+            padding: 16px 36px;
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.2s;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 1.1s;
+        }
+        .hero-cta:hover { opacity: 0.85; transform: translateY(-2px); }
+        .hero-cta svg { width: 16px; height: 16px; fill: white; }
+
+        /* ── MANIFESTO ── */
+        .manifesto {
+            padding: 140px 24px;
+            text-align: center;
+        }
+        .manifesto-inner { max-width: 680px; margin: 0 auto; }
+        .manifesto-text {
+            font-size: clamp(26px, 4.5vw, 42px);
+            font-weight: normal;
+            color: var(--txt);
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+        .manifesto-text em { color: var(--acc2); font-style: italic; }
+        .manifesto-sub {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 15px;
+            color: var(--mut);
+            line-height: 1.85;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        /* ── DEMO ── */
+        .demo { padding: 80px 24px 120px; }
+        .demo-inner { max-width: 540px; margin: 0 auto; }
+        .section-label {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: var(--acc);
+            text-transform: uppercase;
+        }
+        .demo-label { text-align: center; margin-bottom: 56px; }
+        .demo-timeline { display: flex; flex-direction: column; gap: 2px; position: relative; }
+        .demo-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0; width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--brd) 15%, var(--brd) 85%, transparent);
+        }
+        .demo-entry { padding: 22px 0 22px 32px; position: relative; }
+        .demo-entry[data-age="fresh"]  { opacity: 1; }
+        .demo-entry[data-age="weeks"]  { opacity: 0.55; filter: blur(0.4px); }
+        .demo-entry[data-age="months"] { opacity: 0.25; filter: blur(1.3px); }
+        .demo-entry[data-age="gone"]   { opacity: 0.09; filter: blur(2.8px); }
+        .demo-dot {
+            position: absolute; left: -3.5px; top: 28px;
+            width: 8px; height: 8px;
+            border-radius: 50%; background: var(--acc);
+        }
+        .demo-entry[data-age="weeks"]  .demo-dot { background: var(--fnt); }
+        .demo-entry[data-age="months"] .demo-dot { background: var(--brd); }
+        .demo-entry[data-age="gone"]   .demo-dot { background: var(--brd); }
+        .demo-text {
+            font-style: italic;
+            font-size: 17px;
+            color: var(--txt);
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+        .demo-meta {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: var(--fnt);
+        }
+        .demo-caption {
+            text-align: center;
+            margin-top: 48px;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 13px;
+            color: var(--mut);
+            font-style: italic;
+        }
+
+        /* ── FEATURES ── */
+        .features {
+            padding: 120px 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .features-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        .features-header .section-label { display: block; margin-bottom: 24px; }
+        .features-headline {
+            font-size: clamp(28px, 5vw, 48px);
+            font-weight: normal;
+            color: var(--txt);
+            line-height: 1.35;
+        }
+        .features-headline em { font-style: italic; color: var(--acc2); }
+
+        .fgrid { display: flex; flex-direction: column; gap: 2px; }
+        .frow { display: grid; gap: 2px; }
+        .frow-2 { grid-template-columns: 1fr 1fr; }
+        .frow-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+        .fcell {
+            background: var(--card);
+            border: 1px solid var(--brd);
+            padding: 36px 32px;
+            transition: background 0.25s;
+        }
+        .fcell:hover { background: var(--bg); }
+
+        /* Rounded corners on outer cells */
+        .frow:first-child .fcell:first-child { border-radius: 20px 0 0 0; }
+        .frow:first-child .fcell:last-child  { border-radius: 0 20px 0 0; }
+        .frow:last-child  .fcell:first-child { border-radius: 0 0 0 20px; }
+        .frow:last-child  .fcell:last-child  { border-radius: 0 0 20px 0; }
+
+        .fcell.accent {
+            background: var(--acc);
+            border-color: var(--acc);
+        }
+        .fcell.accent:hover { opacity: 0.92; background: var(--acc); }
+        .fcell.accent .ficon { color: rgba(255,255,255,0.55); }
+        .fcell.accent .ftitle { color: white; }
+        .fcell.accent .fbody  { color: rgba(255,255,255,0.72); }
+
+        .ficon {
+            font-size: 18px;
+            color: var(--acc);
+            margin-bottom: 20px;
+            display: block;
+            line-height: 1;
+        }
+        .ftitle {
+            font-size: 18px;
+            color: var(--txt);
+            margin-bottom: 11px;
+            font-weight: normal;
+        }
+        .fbody {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14px;
+            color: var(--mut);
+            line-height: 1.7;
+        }
+        .fcell.large .ftitle { font-size: 22px; margin-bottom: 14px; }
+        .fcell.large .fbody  { font-size: 15px; }
+
+        @media (max-width: 720px) {
+            .frow-2, .frow-3 { grid-template-columns: 1fr; }
+            .frow:first-child .fcell:first-child { border-radius: 20px 20px 0 0; }
+            .frow:first-child .fcell:last-child  { border-radius: 0; }
+            .frow:last-child  .fcell:last-child  { border-radius: 0 0 20px 20px; }
+            .frow:last-child  .fcell:first-child { border-radius: 0; }
+        }
+
+        /* ── MODES ── */
+        .modes {
+            padding: 120px 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .modes-header { text-align: center; margin-bottom: 64px; }
+        .modes-header .section-label { display: block; margin-bottom: 20px; }
+        .modes-headline {
+            font-size: clamp(24px, 4vw, 38px);
+            font-weight: normal;
+            color: var(--txt);
+        }
+        .modes-headline em { font-style: italic; color: var(--acc2); }
+        .modes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .mode-card {
+            background: var(--card);
+            border: 1px solid var(--brd);
+            border-radius: 20px;
+            padding: 40px 36px;
+        }
+        .mode-symbol {
+            font-size: 36px;
+            font-style: italic;
+            color: var(--acc);
+            margin-bottom: 20px;
+            font-family: 'Palatino Linotype', Georgia, serif;
+            line-height: 1;
+        }
+        .mode-title {
+            font-size: 22px;
+            color: var(--txt);
+            margin-bottom: 12px;
+        }
+        .mode-body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14px;
+            color: var(--mut);
+            line-height: 1.75;
+        }
+        @media (max-width: 600px) {
+            .modes-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ── PHILOSOPHY ── */
+        .philosophy {
+            padding: 160px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .philosophy::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 900px; height: 500px;
+            background: radial-gradient(ellipse, var(--glow) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .philosophy-inner { max-width: 680px; margin: 0 auto; position: relative; }
+        .philosophy-quote {
+            font-size: clamp(26px, 5vw, 44px);
+            font-style: italic;
+            color: var(--txt);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        .philosophy-quote em { color: var(--acc2); font-style: normal; }
+        .philosophy-attr {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--fnt);
+        }
+
+        /* ── PRIVACY ── */
+        .privacy {
+            padding: 80px 24px;
+            border-top: 1px solid var(--brd);
+            border-bottom: 1px solid var(--brd);
+        }
+        .privacy-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        .privacy-text h3 {
+            font-size: clamp(22px, 4vw, 36px);
+            font-weight: normal;
+            color: var(--txt);
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+        .privacy-text h3 em { font-style: italic; color: var(--acc2); }
+        .privacy-text p {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14px;
+            color: var(--mut);
+            max-width: 380px;
+            line-height: 1.7;
+        }
+        .privacy-pills { display: flex; flex-direction: column; gap: 14px; }
+        .privacy-pill {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 13px;
+            color: var(--mut);
+        }
+        .privacy-pill-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--acc);
+            flex-shrink: 0;
+        }
+        @media (max-width: 680px) {
+            .privacy-inner { flex-direction: column; }
+        }
+
+        /* ── DOWNLOAD ── */
+        .download {
+            padding: 140px 24px;
+            text-align: center;
+        }
+        .download-eyebrow {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--acc);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            display: block;
+        }
+        .download h2 {
+            font-size: clamp(36px, 8vw, 80px);
+            font-weight: normal;
+            font-style: italic;
+            color: var(--txt);
+            margin-bottom: 20px;
+            line-height: 1.0;
+        }
+        .download p {
+            font-style: italic;
+            font-size: 18px;
+            color: var(--mut);
+            margin-bottom: 56px;
+        }
+        .badge-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+        .app-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--txt);
+            color: var(--bg);
+            border-radius: 16px;
+            padding: 16px 32px;
+            text-decoration: none;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .app-badge:hover { opacity: 0.82; transform: translateY(-2px); }
+        .app-badge svg { width: 24px; height: 24px; fill: var(--bg); }
+        .app-badge-text { text-align: left; }
+        .app-badge-sub  { font-size: 11px; opacity: 0.5; }
+        .app-badge-main { font-size: 17px; font-weight: 600; }
+        .coming-soon {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 11px;
+            color: var(--fnt);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+
+        /* ── GALERIE ── */
+        .gallery { padding: 40px 0 100px; }
+        .gallery-header { text-align: center; padding: 0 24px; margin-bottom: 48px; }
+        .gallery-header .section-label { display: block; }
+        .gallery-row {
+            display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+            padding: 8px max(24px, calc((100vw - 1100px) / 2)) 24px;
+            scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        }
+        .gallery-row::-webkit-scrollbar { display: none; }
+        .shot { flex: 0 0 auto; width: min(240px, 62vw); scroll-snap-align: center; margin: 0; }
+        .shot img {
+            width: 100%; height: auto; display: block; border-radius: 28px;
+            border: 1px solid var(--brd); background: #0c0a09;
+            box-shadow: 0 18px 50px rgba(0,0,0,0.18);
+        }
+        .shot figcaption {
+            margin-top: 16px; text-align: center; font-style: italic; font-size: 15px; color: var(--mut);
+        }
+        .gallery-hint {
+            text-align: center; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--fnt);
+        }
+        @media (min-width: 1300px) { .gallery-row { justify-content: center; } .gallery-hint { display: none; } }
+
+        /* ── PREIS ── */
+        .pricing { padding: 120px 24px; max-width: 900px; margin: 0 auto; }
+        .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .price-card { background: var(--card); border: 1px solid var(--brd); border-radius: 20px; padding: 40px 36px; }
+        .price-card.pro { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc) inset, 0 20px 60px var(--glow); }
+        .price-name {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--acc); margin-bottom: 14px;
+        }
+        .price-amount { font-size: 34px; color: var(--txt); margin-bottom: 26px; }
+        .price-amount span { font-size: 16px; font-style: italic; color: var(--mut); }
+        .price-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .price-list li {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; color: var(--mut);
+            line-height: 1.5; padding-left: 22px; position: relative;
+        }
+        .price-list li::before {
+            content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px;
+            border-radius: 50%; background: var(--acc); opacity: 0.7;
+        }
+        .price-note { text-align: center; margin-top: 36px; font-style: italic; font-size: 16px; color: var(--mut); }
+        @media (max-width: 600px) { .price-grid { grid-template-columns: 1fr; } .price-card { padding: 32px 28px; } }
+
+        /* ── DOWNLOAD (vor dem Start) ── */
+        .app-badge.is-soon { cursor: default; }
+        .app-badge.is-soon:hover { opacity: 1; transform: none; }
+        .beta-link {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px;
+            color: var(--acc); text-decoration: none; border-bottom: 1px solid transparent;
+        }
+        .beta-link:hover { border-bottom-color: var(--acc); }
+        .download .coming-soon { font-size: 11px; font-style: normal; margin-bottom: 0; }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid var(--brd);
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-logo {
+            font-size: 14px;
+            font-style: italic;
+            letter-spacing: 3px;
+            color: var(--acc);
+        }
+        .footer-note {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 12px;
+            color: var(--fnt);
+        }
+
+        /* ── UTIL ── */
+        .vdivider {
+            width: 1px; height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--brd), transparent);
+            margin: 0 auto;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 600px) {
+            .nav-inner { padding: 22px 24px; }
+            .footer-inner { padding: 32px 24px; }
+        }
+
+        /* ── SCROLL INDICATOR ── */
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.8s;
+        }
+        .hero-scroll-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            animation: scrollBounce 2.2s ease-in-out 2.8s infinite;
+        }
+        .hero-scroll svg {
+            width: 16px; height: 16px;
+            stroke: var(--fnt);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .hero-scroll-line {
+            width: 1px; height: 28px;
+            background: linear-gradient(to bottom, var(--fnt), transparent);
+            opacity: 0.4;
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(7px); }
+        }
+
+        /* ── PHONE MOCKUP ── */
+        .mockup-section {
+            padding: 60px 24px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+        .mockup-phone {
+            width: 240px;
+            background: var(--card);
+            border: 1.5px solid var(--brd);
+            border-radius: 44px;
+            padding: 52px 20px 28px;
+            position: relative;
+            box-shadow: 0 32px 80px rgba(0,0,0,0.07), 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .mockup-phone::before {
+            content: '';
+            position: absolute;
+            top: 14px; left: 50%;
+            transform: translateX(-50%);
+            width: 72px; height: 20px;
+            background: var(--bg);
+            border-radius: 20px;
+        }
+        .mockup-app-label {
+            font-family: 'Palatino Linotype', Georgia, serif;
+            font-size: 11px;
+            font-style: italic;
+            letter-spacing: 3px;
+            color: var(--acc);
+            margin-bottom: 16px;
+            display: block;
+        }
+        .mockup-entry {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--brd);
+        }
+        .mockup-entry:last-child { border-bottom: none; }
+        .mockup-entry-age {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 8px;
+            letter-spacing: 1.5px;
+            color: var(--fnt);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .mockup-entry-text {
+            font-family: 'Palatino Linotype', Georgia, serif;
+            font-style: italic;
+            font-size: 12px;
+            color: var(--txt);
+            line-height: 1.5;
+        }
+        .mockup-caption {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 12px;
+            color: var(--fnt);
+            text-align: center;
+            font-style: italic;
+            max-width: 280px;
+        }
+
+        /* ── HAMBURGER / MOBILE NAV ── */
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 101;
+        }
+        .nav-hamburger span {
+            display: block;
+            width: 22px; height: 1.5px;
+            background: var(--mut);
+            transition: all 0.3s;
+            transform-origin: center;
+        }
+        .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--bg);
+            z-index: 100;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+        }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu-nav { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+        .mobile-menu-legal { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+        .mobile-menu-divider { width: 32px; height: 1px; background: var(--brd); }
+        .mobile-menu-link {
+            font-family: 'Palatino Linotype', Georgia, serif;
+            font-size: 28px;
+            font-style: italic;
+            color: var(--txt);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+        .mobile-menu-link:hover { color: var(--acc); }
+        .mobile-menu-link.small {
+            font-size: 13px;
+            font-style: normal;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--fnt);
+        }
+        .mobile-menu-link.small:hover { color: var(--mut); }
+
+        /* ── FEATURE ICONS ── */
+        .ficon svg {
+            width: 20px; height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .fcell.accent .ficon svg { stroke: rgba(255,255,255,0.7); }
+
+        @media (max-width: 600px) {
+            .nav-inner { padding: 22px 24px; }
+            .nav-links { display: none; }
+            .nav-hamburger { display: flex; }
+            .footer-inner { padding: 32px 24px; }
+        }
+        .lang-switch { font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; letter-spacing: 2px; color: var(--fnt); }
+        .lang-switch a { color: var(--mut); text-decoration: none; }
+        .lang-switch a:hover { color: var(--txt); }
+        .lang-switch b { color: var(--acc); font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-nav">
+            <a href="#features" class="mobile-menu-link" onclick="closeMobileMenu()">Features</a>
+            <a href="#pricing" class="mobile-menu-link" onclick="closeMobileMenu()">Pricing</a>
+            <a href="#download" class="mobile-menu-link" onclick="closeMobileMenu()">Download</a>
+        </div>
+        <div class="mobile-menu-divider"></div>
+        <div class="mobile-menu-legal">
+            <a href="privacy.html" class="mobile-menu-link small">Privacy</a>
+            <a href="../impressum.html" class="mobile-menu-link small">Imprint</a>
+            <a href="../" class="mobile-menu-link small" onclick="localStorage.setItem('refade-lang','de')">Deutsch</a>
+        </div>
+    </div>
+
+    <nav id="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">re:fade</a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#download" class="nav-link">Download</a>
+                <span class="lang-switch"><a href="../" onclick="localStorage.setItem('refade-lang','de')">DE</a> · <b>EN</b></span>
+            </div>
+            <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <p class="hero-eyebrow">For iPhone &amp; iPad · iOS 26</p>
+        <h1 class="hero-title">re:fade</h1>
+        <div class="hero-line"></div>
+        <p class="hero-sub">A journal that forgets. You write, thoughts fade, and one day they’re gone. That’s the point.</p>
+        <a href="https://apps.apple.com/app/id6761418286" class="hero-cta" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            Download on the App Store
+        </a>
+        <div class="hero-scroll">
+            <div class="hero-scroll-inner">
+                <div class="hero-scroll-line"></div>
+                <svg viewBox="0 0 16 16"><polyline points="3,6 8,11 13,6"/></svg>
+            </div>
+        </div>
+    </section>
+
+    <div class="vdivider reveal"></div>
+
+    <!-- PHONE MOCKUP -->
+    <section class="mockup-section reveal">
+        <p class="section-label">How it looks</p>
+        <div class="mockup-phone">
+            <span class="mockup-app-label">re:fade</span>
+            <div class="mockup-entry" style="opacity:1">
+                <p class="mockup-entry-age">Today</p>
+                <p class="mockup-entry-text">Today was strangely quiet. I looked out of the window for a long time and thought of nothing.</p>
+            </div>
+            <div class="mockup-entry" style="opacity:0.55; filter:blur(0.4px)">
+                <p class="mockup-entry-age">2 weeks ago</p>
+                <p class="mockup-entry-text">I don’t know anymore if I’m angry or just tired.</p>
+            </div>
+            <div class="mockup-entry" style="opacity:0.22; filter:blur(1.2px)">
+                <p class="mockup-entry-age">5 weeks ago</p>
+                <p class="mockup-entry-text">Some days everything is too much.</p>
+            </div>
+            <div class="mockup-entry" style="opacity:0.07; filter:blur(2.8px)">
+                <p class="mockup-entry-age">3 months ago</p>
+                <p class="mockup-entry-text">I didn’t want to forget this.</p>
+            </div>
+        </div>
+        <p class="mockup-caption">Thoughts fade over time —<br>just like memories do.</p>
+    </section>
+
+    <div class="vdivider reveal"></div>
+
+    <!-- GALLERY -->
+    <section class="gallery reveal" aria-label="What re:fade looks like">
+        <div class="gallery-header">
+            <span class="section-label">A closer look</span>
+            <h2 class="features-headline" style="margin-top:20px">Quiet. Warm. <em>Just for you.</em></h2>
+        </div>
+        <div class="gallery-row">
+            <figure class="shot"><img src="../img/en/schreiben.jpg" alt="Write: the quiet question of the day, mood and theme" loading="lazy" width="600" height="1304"><figcaption>One quiet question a day</figcaption></figure>
+            <figure class="shot"><img src="../img/en/gedanken.jpg" alt="Thoughts: fresh and fading entries" loading="lazy" width="600" height="1304"><figcaption>Thoughts that fade</figcaption></figure>
+            <figure class="shot"><img src="../img/en/archiv.jpg" alt="Archive: thoughts you kept and what remains" loading="lazy" width="600" height="1304"><figcaption>What you keep, stays</figcaption></figure>
+            <figure class="shot"><img src="../img/en/briefe.jpg" alt="Letters you never send, and a time capsule" loading="lazy" width="600" height="1304"><figcaption>Letters that never need to arrive</figcaption></figure>
+        </div>
+        <p class="gallery-hint">Swipe to browse</p>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto reveal">
+        <div class="manifesto-inner">
+            <p class="manifesto-text">Most journals collect.<br>re:fade <em>lets go.</em></p>
+            <p class="manifesto-sub">Not everything you feel needs to be stored forever. Some thoughts are worth more when they pass — like a conversation nobody records.</p>
+        </div>
+    </section>
+
+    <div class="vdivider reveal"></div>
+
+    <!-- FADE DEMO -->
+    <section class="demo reveal">
+        <div class="demo-inner">
+            <p class="section-label demo-label">How thoughts fade</p>
+            <div class="demo-timeline">
+                <div class="demo-entry" data-age="fresh">
+                    <div class="demo-dot"></div>
+                    <p class="demo-text">Today was strangely quiet. I looked out of the window for a long time and thought of nothing — and it felt good.</p>
+                    <p class="demo-meta">TODAY</p>
+                </div>
+                <div class="demo-entry" data-age="weeks">
+                    <div class="demo-dot"></div>
+                    <p class="demo-text">I don’t know anymore if I’m angry or just tired of all this.</p>
+                    <p class="demo-meta">2 WEEKS AGO</p>
+                </div>
+                <div class="demo-entry" data-age="months">
+                    <div class="demo-dot"></div>
+                    <p class="demo-text">Some days everything is too much, even though nothing happened.</p>
+                    <p class="demo-meta">5 WEEKS AGO</p>
+                </div>
+                <div class="demo-entry" data-age="gone">
+                    <div class="demo-dot"></div>
+                    <p class="demo-text">I didn’t want to forget this. Now I don’t remember what it was.</p>
+                    <p class="demo-meta">3 MONTHS AGO</p>
+                </div>
+            </div>
+            <p class="demo-caption">Thoughts you read often stay longer.<br>The ones you ignore leave sooner.</p>
+        </div>
+    </section>
+
+    <div class="vdivider reveal"></div>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="features-header reveal">
+            <span class="section-label">What re:fade does</span>
+            <h2 class="features-headline" style="margin-top:24px">Designed to let go —<br><em>not to hold on.</em></h2>
+        </div>
+
+        <div class="fgrid">
+            <div class="frow frow-2 reveal">
+                <div class="fcell large accent">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><line x1="2" y1="7" x2="18" y2="7" stroke-opacity="1"/><line x1="2" y1="11" x2="18" y2="11" stroke-opacity="0.5"/><line x1="2" y1="15" x2="14" y2="15" stroke-opacity="0.15"/></svg></span>
+                    <h3 class="ftitle">Fading</h3>
+                    <p class="fbody">Thoughts slowly grow paler and disappear — fresh, fading, nearly gone, gone. You decide how fast: slow, normal or quick.</p>
+                </div>
+                <div class="fcell large">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><polyline points="10,6 10,10 13,12.5"/></svg></span>
+                    <h3 class="ftitle">Elastic time</h3>
+                    <p class="fbody">Thoughts you read often stay longer. Thoughts you ignore leave sooner. Your attention decides how much time they get.</p>
+                </div>
+            </div>
+
+            <div class="frow frow-3 reveal">
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><path d="M10 3 C10 3 4 6 4 10 C4 14 10 17 10 17 C10 17 16 14 16 10 C16 6 10 3 10 3Z" stroke-opacity="0.4"/><line x1="10" y1="7" x2="10" y2="13"/><line x1="7.5" y1="10.5" x2="10" y2="13" /><line x1="12.5" y1="10.5" x2="10" y2="13"/></svg></span>
+                    <h3 class="ftitle">Farewell</h3>
+                    <p class="fbody">When a thought is about to disappear, it comes back once more. You can hold on to it — or let it go. Then it’s gone.</p>
+                </div>
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><path d="M7 3h6v9l-3 2.5L7 12V3z"/><line x1="10" y1="14.5" x2="10" y2="18"/></svg></span>
+                    <h3 class="ftitle">Keep</h3>
+                    <p class="fbody">Some thoughts may stay. Swipe right and it stops fading, until you consciously let it go.</p>
+                </div>
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><polygon points="10,3 12,8.5 18,8.5 13.5,12 15.5,17.5 10,14 4.5,17.5 6.5,12 2,8.5 8,8.5" stroke-opacity="0.6"/></svg></span>
+                    <h3 class="ftitle">Relics</h3>
+                    <p class="fbody">When a thought is finally deleted, a single word stays behind. These relics collect over time — what remains.</p>
+                </div>
+            </div>
+
+            <div class="frow frow-3 reveal">
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><path d="M10 10 Q7 7 4 10 Q7 13 10 10Z"/><path d="M10 10 Q13 6 17 10 Q13 14 10 10Z" stroke-opacity="0.4"/></svg></span>
+                    <h3 class="ftitle">Echo chamber</h3>
+                    <p class="fbody">Sometimes, when you open the app, a single sentence from an old thought appears. No date, no context. It vanishes on its own.</p>
+                </div>
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="9" rx="6" ry="6"/><line x1="4" y1="15" x2="16" y2="15" stroke-opacity="0.3"/><path d="M7 18 Q10 16 13 18" stroke-opacity="0.5"/></svg></span>
+                    <h3 class="ftitle">The mirror</h3>
+                    <p class="fbody">Once a month an old thought resurfaces. Below it, just one question: Is this still true? Yes or no. No judgement.</p>
+                </div>
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><path d="M3 9 Q6.5 6 10 9 Q13.5 12 17 9" stroke-opacity="1"/><path d="M3 13 Q6.5 10 10 13 Q13.5 16 17 13" stroke-opacity="0.45"/></svg></span>
+                    <h3 class="ftitle">Atmosphere</h3>
+                    <p class="fbody">A warm light follows the day — golden in the morning, amber in the evening, almost dark at night. The background takes on the colour of your moods. You feel it more than you see it.</p>
+                </div>
+            </div>
+
+            <div class="frow frow-3 reveal">
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><rect x="5" y="9" width="10" height="8" rx="2"/><path d="M7 9V7a3 3 0 0 1 6 0v2"/><circle cx="10" cy="13" r="1" fill="currentColor" stroke="none"/></svg></span>
+                    <h3 class="ftitle">Time capsule</h3>
+                    <p class="fbody">Write a letter to your future self. It opens after 7, 30, 180 or 365 days — all by itself.</p>
+                </div>
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="10" rx="1.5"/><polyline points="3,5 10,11 17,5"/></svg></span>
+                    <h3 class="ftitle">Letters</h3>
+                    <p class="fbody">Write letters you’ll never send. No recipient, no reply. Just the writing itself — and the slow fading.</p>
+                </div>
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><path d="M7.5 7.5a2.5 2.5 0 0 1 5 0c0 2-2.5 2.5-2.5 4.5"/><circle cx="10" cy="15.5" r="0.8" fill="currentColor" stroke="none"/></svg></span>
+                    <h3 class="ftitle">Daily question</h3>
+                    <p class="fbody">30 rotating questions keep you company while you write — not as a task, but as an invitation. Sometimes one sentence is enough.</p>
+                </div>
+            </div>
+
+            <div class="frow frow-3 reveal">
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><path d="M14 10a6 6 0 1 1-6-6 4.5 4.5 0 0 0 6 6z"/></svg></span>
+                    <h3 class="ftitle">Night thoughts</h3>
+                    <p class="fbody">Thoughts written between 11 pm and 4 am fade twice as fast. What you write at night is more fleeting than the day.</p>
+                </div>
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><polyline points="2,11 5,11 7,7 9,14 11,9 13,11 18,11"/></svg></span>
+                    <h3 class="ftitle">Health</h3>
+                    <p class="fbody">Little sleep, a racing pulse — re:fade reads this from the Health app and lets thoughts fade faster. Your body shapes your journal.</p>
+                </div>
+                <div class="fcell">
+                    <span class="ficon"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke-opacity="0.35"/></svg></span>
+                    <h3 class="ftitle">Widget</h3>
+                    <p class="fbody">A fading thought on your Home Screen — always visible, always getting quieter. At a glance.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="vdivider reveal"></div>
+
+    <!-- MODES -->
+    <section class="modes reveal">
+        <div class="modes-header">
+            <span class="section-label">Two special modes</span>
+            <h2 class="modes-headline" style="margin-top:20px">For moments when<br><em>words are too much.</em></h2>
+        </div>
+        <div class="modes-grid">
+            <div class="mode-card">
+                <div class="mode-symbol">Flow</div>
+                <h3 class="mode-title">Free writing</h3>
+                <p class="mode-body">4 minutes, no saving, no looking back. The text disappears in real time as you type. Only the flow matters — not the result.</p>
+            </div>
+            <div class="mode-card">
+                <div class="mode-symbol">Silence</div>
+                <h3 class="mode-title">Doing nothing</h3>
+                <p class="mode-body">An empty screen with a gentle breathing animation. No text field, no prompt. Just space — for you.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="vdivider reveal"></div>
+
+    <!-- PHILOSOPHY -->
+    <section class="philosophy reveal">
+        <div class="philosophy-inner">
+            <p class="philosophy-quote">Not everything has to <em>stay</em><br>to have mattered.</p>
+            <p class="philosophy-attr" style="margin-top:32px">re:fade</p>
+        </div>
+    </section>
+
+    <div class="vdivider reveal"></div>
+
+    <!-- PRICING -->
+    <section class="pricing reveal" id="pricing">
+        <div class="modes-header">
+            <span class="section-label">Pricing</span>
+            <h2 class="modes-headline" style="margin-top:20px">Start for free.<br><em>Pay once if you stay.</em></h2>
+        </div>
+        <div class="price-grid">
+            <div class="price-card">
+                <p class="price-name">re:fade</p>
+                <p class="price-amount">Free</p>
+                <ul class="price-list">
+                    <li>Up to 20 thoughts at a time</li>
+                    <li>Fading, farewell &amp; keeping</li>
+                    <li>Daily question, mood &amp; theme</li>
+                    <li>Archive of the thoughts you kept</li>
+                    <li>Export &amp; import</li>
+                </ul>
+            </div>
+            <div class="price-card pro">
+                <p class="price-name">re:fade Pro</p>
+                <p class="price-amount" id="proPrice">One-time <span>purchase</span></p>
+                <ul class="price-list">
+                    <li>Unlimited thoughts</li>
+                    <li>Letters &amp; time capsule</li>
+                    <li>Flow &amp; Silence</li>
+                    <li>Echo chamber, mirror &amp; relics</li>
+                    <li>Face ID / Touch ID protection</li>
+                    <li>Health integration &amp; widget</li>
+                </ul>
+            </div>
+        </div>
+        <p class="price-note">No subscription. No ads. No tracking. Buy once, keep it forever – on your iPad too.</p>
+    </section>
+
+    <div class="vdivider reveal"></div>
+
+    <!-- PRIVACY -->
+    <section class="privacy reveal">
+        <div class="privacy-inner">
+            <div class="privacy-text">
+                <h3>Everything stays on your device. <em>Always.</em></h3>
+                <p>re:fade collects no data, has no server and needs no account. What you write belongs to you alone. When re:fade uses Apple Intelligence to find an echo in your old thoughts, that happens only on your iPhone, too.</p>
+            </div>
+            <div class="privacy-pills">
+                <div class="privacy-pill"><div class="privacy-pill-dot"></div>No servers, no cloud</div>
+                <div class="privacy-pill"><div class="privacy-pill-dot"></div>No account required</div>
+                <div class="privacy-pill"><div class="privacy-pill-dot"></div>Face ID / Touch ID &amp; local encryption</div>
+                <div class="privacy-pill"><div class="privacy-pill-dot"></div>Apple Intelligence – on your device only</div>
+                <div class="privacy-pill"><div class="privacy-pill-dot"></div>Export &amp; import your data</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="download reveal" id="download">
+        <span class="download-eyebrow">Now on the App Store</span>
+        <h2>Ready to let go?</h2>
+        <p>For iPhone and iPad with iOS 26.</p>
+        <div class="badge-wrap">
+            <a href="https://apps.apple.com/app/id6761418286" class="app-badge" target="_blank" rel="noopener" aria-label="Download on the App Store">
+                <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                <div class="app-badge-text">
+                    <div class="app-badge-sub">Download on the</div>
+                    <div class="app-badge-main">App Store</div>
+                </div>
+            </a>
+            <p class="coming-soon">Coming soon to the EU</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <span class="footer-logo">re:fade</span>
+            <span class="footer-note">A journal that forgets. © 2026 · <a href="privacy.html" style="color: inherit; text-decoration: none;">Privacy</a> · <a href="../support.html#english" style="color: inherit; text-decoration: none;">Support</a> · <a href="../impressum.html" style="color: inherit; text-decoration: none;">Imprint</a> · <a href="../" onclick="localStorage.setItem('refade-lang','de')" style="color: inherit; text-decoration: none;">Deutsch</a></span>
+        </div>
+    </footer>
+
+    <script>
+        // Pro-Preis je nach Land (App Store, Stand Dezember 2026); sonst nur „One-time purchase“
+        (function () {
+            var prices = { US: '$3.99', CA: 'CA$4.99', GB: '£3.99', AU: 'A$5.99' };
+            var langs = navigator.languages || [navigator.language || ''];
+            for (var i = 0; i < langs.length; i++) {
+                var m = /-([A-Za-z]{2})\b/.exec(langs[i] || '');
+                if (!m) continue;
+                var p = prices[m[1].toUpperCase()];
+                if (p) document.getElementById('proPrice').innerHTML = p + ' <span>one-time</span>';
+                return;
+            }
+        })();
+    </script>
+    <script>
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 60);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        reveals.forEach(el => observer.observe(el));
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('hamburger');
+            menu.classList.toggle('open');
+            btn.classList.toggle('open');
+            document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.getElementById('hamburger').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    </script>
+
+</body>
+</html>

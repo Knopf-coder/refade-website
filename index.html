@@ -9,6 +9,20 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="sitemap" type="application/xml" href="sitemap.xml">
+    <link rel="alternate" hreflang="de" href="https://refade-app.de/">
+    <link rel="alternate" hreflang="en" href="https://refade-app.de/en/">
+    <link rel="alternate" hreflang="x-default" href="https://refade-app.de/en/">
+    <script>
+        // Wer kein Deutsch im Browser eingestellt hat, landet auf der englischen Seite (außer bei eigener Sprachwahl oder Suchmaschinen)
+        (function () {
+            try {
+                var pick = localStorage.getItem('refade-lang');
+                if (pick === 'de' || /bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+                if (pick === 'en' || !/^de\b/i.test(lang)) location.replace('en/' + location.hash);
+            } catch (e) {}
+        })();
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -810,6 +824,10 @@
             .nav-hamburger { display: flex; }
             .footer-inner { padding: 32px 24px; }
         }
+        .lang-switch { font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; letter-spacing: 2px; color: var(--fnt); }
+        .lang-switch a { color: var(--mut); text-decoration: none; }
+        .lang-switch a:hover { color: var(--txt); }
+        .lang-switch b { color: var(--acc); font-weight: 500; }
     </style>
 </head>
 <body>
@@ -825,6 +843,7 @@
         <div class="mobile-menu-legal">
             <a href="impressum.html" class="mobile-menu-link small">Impressum</a>
             <a href="datenschutz.html" class="mobile-menu-link small">Datenschutz</a>
+            <a href="en/" class="mobile-menu-link small" onclick="localStorage.setItem('refade-lang','en')">English</a>
         </div>
     </div>
 
@@ -835,6 +854,7 @@
                 <a href="#features" class="nav-link">Features</a>
                 <a href="#preis" class="nav-link">Preis</a>
                 <a href="#download" class="nav-link">Download</a>
+                <span class="lang-switch"><b>DE</b> · <a href="en/" onclick="localStorage.setItem('refade-lang','en')">EN</a></span>
             </div>
             <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menü">
                 <span></span><span></span><span></span>
@@ -1157,7 +1177,7 @@
     <footer>
         <div class="footer-inner">
             <span class="footer-logo">re:fade</span>
-            <span class="footer-note">Ein Tagebuch, das vergisst. © 2026 · <a href="impressum.html" style="color: inherit; text-decoration: none;">Impressum</a> · <a href="datenschutz.html" style="color: inherit; text-decoration: none;">Datenschutz</a> · <a href="support.html" style="color: inherit; text-decoration: none;">Hilfe</a></span>
+            <span class="footer-note">Ein Tagebuch, das vergisst. © 2026 · <a href="impressum.html" style="color: inherit; text-decoration: none;">Impressum</a> · <a href="datenschutz.html" style="color: inherit; text-decoration: none;">Datenschutz</a> · <a href="support.html" style="color: inherit; text-decoration: none;">Hilfe</a> · <a href="en/" onclick="localStorage.setItem('refade-lang','en')" style="color: inherit; text-decoration: none;">English</a></span>
         </div>
     </footer>
 
